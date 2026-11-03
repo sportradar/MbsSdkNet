@@ -56,6 +56,12 @@ internal class TicketProtocol : ITicketProtocol
         return await _engine.ProcessRequestAsync<CashoutInformResponse>(
             _operatorId, "cashout-inform", request).ConfigureAwait(false);
     }
+    
+    public async Task<CashoutInformAckResponse> SendCashoutInformAckAsync(CashoutInformAckRequest request)
+    {
+        return await _engine.ProcessRequestAsync<CashoutInformAckResponse>(
+            _operatorId, "cashout-inform-ack", request).ConfigureAwait(false);
+    }
 
     public async Task<CashoutAckResponse> SendCashoutAckAsync(CashoutAckRequest request)
     {
@@ -69,10 +75,22 @@ internal class TicketProtocol : ITicketProtocol
             _operatorId, "cashout-build", request).ConfigureAwait(false);
     }
 
+    public async Task<CashoutBuildSubscriptionResponse> SendCashoutBuildSubscriptionAsync(CashoutBuildSubscriptionRequest request)
+    {
+        return await _engine.ProcessRequestAsync<CashoutBuildSubscriptionResponse>(
+            _operatorId, "cashout-build-subscription", request).ConfigureAwait(false);
+    }
+
     public async Task<CashoutPlacementResponse> SendCashoutPlacementAsync(CashoutPlacementRequest request)
     {
         return await _engine.ProcessRequestAsync<CashoutPlacementResponse>(
             _operatorId, "cashout-placement", request).ConfigureAwait(false);
+    }
+    
+    public async Task<CashoutPlacementAckResponse> SendCashoutPlacementAckAsync(CashoutPlacementAckRequest request)
+    {
+        return await _engine.ProcessRequestAsync<CashoutPlacementAckResponse>(
+            _operatorId, "cashout-placement-ack", request).ConfigureAwait(false);
     }
 
     public async Task<ExtSettlementResponse> SendExtSettlementAsync(ExtSettlementRequest request)
@@ -98,5 +116,22 @@ internal class TicketProtocol : ITicketProtocol
     {
         return await _engine.ProcessRequestAsync<PayoutModifierSettlementResponse>(
             _operatorId, "payout-modifier-settlement", request).ConfigureAwait(false);
+    }
+
+    public async Task<ManualReviewResponse> SendManualReviewAsync(ManualReviewRequest request)
+    {
+        return await _engine.ProcessRequestAsync<ManualReviewResponse>(
+            _operatorId, "manual-review", request).ConfigureAwait(false);
+    }
+    public async Task<AutoCashoutResponse> SendAutoCashoutAsync(AutoCashoutRequest request)
+    {
+        return await _engine.ProcessRequestAsync<AutoCashoutResponse>(
+            _operatorId, "auto-cashout", request).ConfigureAwait(false);
+    }
+
+    public async Task<AutoCashoutCancelResponse> SendAutoCashoutCancelAsync(AutoCashoutCancelRequest request)
+    {
+        return await _engine.ProcessRequestAsync<AutoCashoutCancelResponse>(
+            _operatorId, "auto-cashout-cancel", request).ConfigureAwait(false);
     }
 }

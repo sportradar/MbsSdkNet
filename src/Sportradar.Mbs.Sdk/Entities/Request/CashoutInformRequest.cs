@@ -10,6 +10,9 @@ public class CashoutInformRequest : ContentRequestBase
   [JsonPropertyName("type")]
   private string Type => "cashout-inform";
 
+  [JsonPropertyName("suggestionSignature")]
+  public String? SuggestionSignature { get; set; }
+
   [JsonPropertyName("validation")]
   public CashoutInformValidation? Validation { get; set; }
 
@@ -32,6 +35,12 @@ public class CashoutInformRequest : ContentRequestBase
     public CashoutInformRequest Build()
     {
       return this.instance;
+    }
+
+    public Builder SetSuggestionSignature(String value)
+    {
+      this.instance.SuggestionSignature = value;
+      return this;
     }
 
     public Builder SetValidation(CashoutInformValidation value)

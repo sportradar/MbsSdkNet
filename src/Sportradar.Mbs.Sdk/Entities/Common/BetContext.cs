@@ -12,6 +12,9 @@ public class BetContext
   [JsonPropertyName("payoutCap")]
   public PayoutBase[]? PayoutCap { get; set; }
 
+  [JsonPropertyName("shareId")]
+  public String? ShareId { get; set; }
+
   public static Builder NewBuilder()
   {
     return new Builder();
@@ -46,6 +49,12 @@ public class BetContext
     {
       PayoutBase[] arr = value.ToArray();
       return SetPayoutCap(arr);
+    }
+
+    public Builder SetShareId(String value)
+    {
+      this.instance.ShareId = value;
+      return this;
     }
   }
 }

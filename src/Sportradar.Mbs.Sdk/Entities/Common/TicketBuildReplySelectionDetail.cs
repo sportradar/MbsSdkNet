@@ -34,6 +34,9 @@ public class TicketBuildReplySelectionDetail
   [JsonPropertyName("suggestedEventRating")]
   public int? SuggestedEventRating { get; set; }
 
+  [JsonPropertyName("marketLtdOffset")]
+  public int? MarketLtdOffset { get; set; }
+
   public static Builder NewBuilder()
   {
     return new Builder();
@@ -97,6 +100,12 @@ public class TicketBuildReplySelectionDetail
     public Builder SetSuggestedEventRating(int value)
     {
       this.instance.SuggestedEventRating = value;
+      return this;
+    }
+
+    public Builder SetMarketLtdOffset(int value)
+    {
+      this.instance.MarketLtdOffset = value;
       return this;
     }
   }

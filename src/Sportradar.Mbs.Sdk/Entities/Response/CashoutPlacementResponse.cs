@@ -10,6 +10,9 @@ public class CashoutPlacementResponse : ContentResponseBase
   [JsonPropertyName("type")]
   private string Type => "cashout-placement-reply";
 
+  [JsonPropertyName("cashoutChanges")]
+  public CashoutChanges? CashoutChanges { get; set; }
+
   [JsonPropertyName("code")]
   public int Code { get; set; }
 
@@ -44,6 +47,12 @@ public class CashoutPlacementResponse : ContentResponseBase
     public CashoutPlacementResponse Build()
     {
       return this.instance;
+    }
+
+    public Builder SetCashoutChanges(CashoutChanges value)
+    {
+      this.instance.CashoutChanges = value;
+      return this;
     }
 
     public Builder SetCode(int value)

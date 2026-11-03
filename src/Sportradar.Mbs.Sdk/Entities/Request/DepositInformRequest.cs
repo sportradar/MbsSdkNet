@@ -10,6 +10,9 @@ public class DepositInformRequest : ContentRequestBase
   [JsonPropertyName("type")]
   private string Type => "deposit-inform";
 
+  [JsonPropertyName("traceId")]
+  public String? TraceId { get; set; }
+
   [JsonPropertyName("walletId")]
   public String? WalletId { get; set; }
 
@@ -50,6 +53,12 @@ public class DepositInformRequest : ContentRequestBase
     public DepositInformRequest Build()
     {
       return this.instance;
+    }
+
+    public Builder SetTraceId(String value)
+    {
+      this.instance.TraceId = value;
+      return this;
     }
 
     public Builder SetWalletId(String value)

@@ -2,18 +2,18 @@
   <PropertyGroup>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <TargetFrameworks>net6.0;net7.0;net8.0;netstandard2.0</TargetFrameworks>
+    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0;netstandard2.0</TargetFrameworks>
     <LangVersion>11</LangVersion>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0</AssemblyVersion>
-    <FileVersion>1.0.0</FileVersion>
+    <Version>1.0.4</Version>
+    <AssemblyVersion>1.0.4</AssemblyVersion>
+    <FileVersion>1.0.4</FileVersion>
     <PackageId>Sportradar.Mbs.Sdk</PackageId>
     <Authors>Sportradar AG</Authors>
     <Company>Sportradar AG</Company>
     <Product>Sportradar.Mbs.Sdk</Product>
     <Description>MBS SDK is a client library that enables easier integration with the Sportradar MBS</Description>
-    <Copyright>Copyright © Sportradar AG 2024</Copyright>
+    <Copyright>Copyright © Sportradar AG 2026</Copyright>
     <PackageProjectUrl>http://sdk.sportradar.com</PackageProjectUrl>
     <RepositoryUrl>https://github.com/sportradar/MbsSdkNet</RepositoryUrl>
     <PackageTags>Sportradar Mbs Sdk .Net</PackageTags>
@@ -24,14 +24,14 @@
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="8.0.5" />
-    <PackageReference Include="System.Threading.Channels" Version="8.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5"/>
+    <PackageReference Include="System.Threading.Channels" Version="8.0.0"/>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\LICENSE">
       <Pack>True</Pack>
-      <PackagePath />
+      <PackagePath/>
     </None>
-    <None Include="..\..\README.md" Pack="true" PackagePath="" />
+    <None Include="..\..\README.md" Pack="true" PackagePath=""/>
   </ItemGroup>
 </Project>

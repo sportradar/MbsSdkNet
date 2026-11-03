@@ -63,4 +63,39 @@ internal class AccountProtocol : IAccountProtocol
         return await _engine.ProcessRequestAsync<AccountInterventionInformResponse>(
             _operatorId, "account-intervention-inform", request).ConfigureAwait(false);
     }
+
+    /// <summary>
+    /// Sends a login inform request.
+    /// </summary>
+    /// <param name="request">The login inform request to send.</param>
+    /// <returns>The response indicating the status of the login notification.</returns>
+    public async Task<LoginInformResponse> SendLoginInformAsync(LoginInformRequest request)
+    {
+        return await _engine.ProcessRequestAsync<LoginInformResponse>(
+            _operatorId, "login-inform", request).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends an account details inform request.
+    /// </summary>
+    /// <param name="request">The account details inform request to send.</param>
+    /// <returns>The response indicating the status of the account details notification.</returns>
+    public async Task<AccountDetailsInformResponse> SendAccountDetailsInformAsync(
+        AccountDetailsInformRequest request)
+    {
+        return await _engine.ProcessRequestAsync<AccountDetailsInformResponse>(
+            _operatorId, "account-details-inform", request).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a registration inform request.
+    /// </summary>
+    /// <param name="request">The registration inform request to send.</param>
+    /// <returns>The response indicating the status of the registration notification.</returns>
+    public async Task<RegistrationInformResponse> SendRegistrationInformAsync(
+        RegistrationInformRequest request)
+    {
+        return await _engine.ProcessRequestAsync<RegistrationInformResponse>(
+            _operatorId, "registration-inform", request).ConfigureAwait(false);
+    }
 }

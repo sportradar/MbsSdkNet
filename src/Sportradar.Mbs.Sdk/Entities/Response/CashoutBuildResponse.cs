@@ -10,6 +10,12 @@ public class CashoutBuildResponse : ContentResponseBase
   [JsonPropertyName("type")]
   private string Type => "cashout-build-reply";
 
+  [JsonPropertyName("cashoutAvailable")]
+  public bool? CashoutAvailable { get; set; }
+
+  [JsonPropertyName("cashoutChanges")]
+  public CashoutChanges? CashoutChanges { get; set; }
+
   [JsonPropertyName("code")]
   public int Code { get; set; }
 
@@ -62,6 +68,18 @@ public class CashoutBuildResponse : ContentResponseBase
     public CashoutBuildResponse Build()
     {
       return this.instance;
+    }
+
+    public Builder SetCashoutAvailable(bool value)
+    {
+      this.instance.CashoutAvailable = value;
+      return this;
+    }
+
+    public Builder SetCashoutChanges(CashoutChanges value)
+    {
+      this.instance.CashoutChanges = value;
+      return this;
     }
 
     public Builder SetCode(int value)

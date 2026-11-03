@@ -13,6 +13,9 @@ public class CashoutRequest : ContentRequestBase
   [JsonPropertyName("cashoutId")]
   public String? CashoutId { get; set; }
 
+  [JsonPropertyName("context")]
+  public CashoutContext? Context { get; set; }
+
   [JsonPropertyName("details")]
   public CashoutDetailsBase? Details { get; set; }
 
@@ -37,6 +40,12 @@ public class CashoutRequest : ContentRequestBase
     public Builder SetCashoutId(String value)
     {
       this.instance.CashoutId = value;
+      return this;
+    }
+
+    public Builder SetContext(CashoutContext value)
+    {
+      this.instance.Context = value;
       return this;
     }
 

@@ -1,3 +1,4 @@
+using Sportradar.Mbs.Sdk.Entities.Stake;
 using Sportradar.Mbs.Sdk.Internal.Utils;
 using System.Text.Json.Serialization;
 
@@ -22,6 +23,9 @@ public class CashPayout : PayoutBase
 
   [JsonPropertyName("source")]
   public PayoutSourceType? Source { get; set; }
+
+  [JsonPropertyName("stakeOrigin")]
+  public StakeType? StakeOrigin { get; set; }
 
   public static Builder NewBuilder()
   {
@@ -62,6 +66,12 @@ public class CashPayout : PayoutBase
     public Builder SetSource(PayoutSourceType value)
     {
       this.instance.Source = value;
+      return this;
+    }
+
+    public Builder SetStakeOrigin(StakeType value)
+    {
+      this.instance.StakeOrigin = value;
       return this;
     }
   }

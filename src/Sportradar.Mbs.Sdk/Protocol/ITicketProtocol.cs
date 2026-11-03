@@ -57,6 +57,14 @@ public interface ITicketProtocol
     Task<CashoutInformResponse> SendCashoutInformAsync(CashoutInformRequest request);
     
     /// <summary>
+    /// Sends a cashout inform ack request asynchronously.
+    /// </summary>
+    /// <param name="request">The cashout inform ack request to send.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the cashout inform ack response.</returns>
+    /// <exception cref="SdkException">Thrown when operation has failed.</exception>
+    Task<CashoutInformAckResponse> SendCashoutInformAckAsync(CashoutInformAckRequest request);
+    
+    /// <summary>
     /// Sends a cashout request asynchronously.
     /// </summary>
     /// <param name="request">The cashout request to send.</param>
@@ -78,8 +86,16 @@ public interface ITicketProtocol
     /// <param name="request">The cashout build request to send.</param>
     /// <returns>A task that represents the asynchronous operation. The task result contains the cashout build response.</returns>
     /// <exception cref="SdkException">Thrown when operation has failed.</exception>
-    Task<CashoutBuildResponse> SendCashoutBuildAsync(CashoutBuildRequest request);    
-    
+    Task<CashoutBuildResponse> SendCashoutBuildAsync(CashoutBuildRequest request);
+
+    /// <summary>
+    /// Sends a cashout build subscription request asynchronously.
+    /// </summary>
+    /// <param name="request">The cashout build subscription request to send.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the cashout build subscription response.</returns>
+    /// <exception cref="SdkException">Thrown when operation has failed.</exception>
+    Task<CashoutBuildSubscriptionResponse> SendCashoutBuildSubscriptionAsync(CashoutBuildSubscriptionRequest request);
+
     /// <summary>
     /// Sends a cashout placement request asynchronously.
     /// </summary>
@@ -87,6 +103,14 @@ public interface ITicketProtocol
     /// <returns>A task that represents the asynchronous operation. The task result contains the cashout placement response.</returns>
     /// <exception cref="SdkException">Thrown when operation has failed.</exception>
     Task<CashoutPlacementResponse> SendCashoutPlacementAsync(CashoutPlacementRequest request);
+    
+    /// <summary>
+    /// Sends a cashout placement ack request asynchronously.
+    /// </summary>
+    /// <param name="request">The cashout placement ack request to send.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the cashout placement ack response.</returns>
+    /// <exception cref="SdkException">Thrown when operation has failed.</exception>
+    Task<CashoutPlacementAckResponse> SendCashoutPlacementAckAsync(CashoutPlacementAckRequest request);
     
     /// <summary>
     /// Sends an external settlement request asynchronously.
@@ -119,4 +143,27 @@ public interface ITicketProtocol
     /// <returns>A task that represents the asynchronous operation. The task result contains the payout modifier settlement response.</returns>
     /// <exception cref="SdkException">Thrown when operation has failed.</exception>
     Task<PayoutModifierSettlementResponse> SendPayoutModifierSettlementAsync(PayoutModifierSettlementRequest request);
+
+    /// <summary>
+    /// Sends a manual review request asynchronously.
+    /// </summary>
+    /// <param name="request">The manual review request to send.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the manual review response.</returns>
+    /// <exception cref="SdkException">Thrown when operation has failed.</exception>
+    Task<ManualReviewResponse> SendManualReviewAsync(ManualReviewRequest request);
+    
+    /// Sends an auto cashout request asynchronously.
+    /// </summary>
+    /// <param name="request">The auto cashout request to send.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the auto cashout response.</returns>
+    /// <exception cref="SdkException">Thrown when operation has failed.</exception>
+    Task<AutoCashoutResponse> SendAutoCashoutAsync(AutoCashoutRequest request);
+
+    /// <summary>
+    /// Sends an auto cashout cancel request asynchronously.
+    /// </summary>
+    /// <param name="request">The auto cashout cancel request to send.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the auto cashout cancel response.</returns>
+    /// <exception cref="SdkException">Thrown when operation has failed.</exception>
+    Task<AutoCashoutCancelResponse> SendAutoCashoutCancelAsync(AutoCashoutCancelRequest request);
 }

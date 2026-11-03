@@ -8,6 +8,7 @@ internal class ProtocolProvider : IProtocolProvider
     {
         AccountProtocol = new AccountProtocol(operatorId, engine);
         BalanceProtocol = new BalanceProtocol(operatorId, engine);
+        CampaignProtocol = new CampaignProtocol(operatorId, engine);
         GamingProtocol = new GamingProtocol(operatorId, engine);
         TicketProtocol = new TicketProtocol(operatorId, engine);
     }
@@ -15,5 +16,6 @@ internal class ProtocolProvider : IProtocolProvider
     public ITicketProtocol TicketProtocol { get; }
     public IAccountProtocol AccountProtocol { get; }
     public IBalanceProtocol BalanceProtocol { get; }
+    public ICampaignProtocol CampaignProtocol { get; }
     public IGamingProtocol GamingProtocol { get; }
 }

@@ -36,4 +36,25 @@ public interface IAccountProtocol
     /// <param name="request">The account intervention request to send.</param>
     /// <returns>The response indicating the status of the intervention notification.</returns>
     Task<AccountInterventionInformResponse> SendAccountInterventionInformAsync(AccountInterventionInformRequest request);
+
+    /// <summary>
+    /// Sends a login inform request.
+    /// </summary>
+    /// <param name="request">The login inform request to send.</param>
+    /// <returns>The response indicating the status of the login notification.</returns>
+    Task<LoginInformResponse> SendLoginInformAsync(LoginInformRequest request);
+
+    /// <summary>
+    /// Sends an account details inform request.
+    /// </summary>
+    /// <param name="request">The account details inform request to send.</param>
+    /// <returns>The response indicating the status of the account details notification.</returns>
+    Task<AccountDetailsInformResponse> SendAccountDetailsInformAsync(AccountDetailsInformRequest request);
+
+    /// <summary>
+    /// Sends a registration inform request.
+    /// </summary>
+    /// <param name="request">The registration inform request to send.</param>
+    /// <returns>The response indicating the status of the registration notification.</returns>
+    Task<RegistrationInformResponse> SendRegistrationInformAsync(RegistrationInformRequest request);
 }

@@ -8,6 +8,11 @@ namespace Sportradar.Mbs.Sdk.Entities.Selection;
 public abstract class SelectionBase
 {
 
+  public static ThirdPartyProvider1Selection.Builder NewThirdPartyProvider1SelectionBuilder()
+  {
+    return ThirdPartyProvider1Selection.NewBuilder();
+  }
+
   public static UfSelection.Builder NewUfSelectionBuilder()
   {
     return UfSelection.NewBuilder();
@@ -60,6 +65,7 @@ public class SelectionBaseJsonConverter : JsonConverter<SelectionBase>
 
     SelectionBase? result = type switch
     {
+      "3rd-party-provider-1" => JsonSerializer.Deserialize<ThirdPartyProvider1Selection>(root.GetRawText()),
       "accumulator" => JsonSerializer.Deserialize<AccumulatorSelection>(root.GetRawText()),
       "external" => JsonSerializer.Deserialize<ExtSelection>(root.GetRawText()),
       "odds-boost" => JsonSerializer.Deserialize<OddsBoostSelection>(root.GetRawText()),

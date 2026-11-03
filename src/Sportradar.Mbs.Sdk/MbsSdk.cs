@@ -52,6 +52,11 @@ public class MbsSdk : IProtocolProvider, IDisposable
     /// Gets the gaming protocol.
     /// </summary>
     public IGamingProtocol GamingProtocol => _defaultProvider.GamingProtocol;
+
+    /// <summary>
+    /// Gets the campaign protocol.
+    /// </summary>
+    public ICampaignProtocol CampaignProtocol => _defaultProvider.CampaignProtocol;
     
     /// <summary>
     /// Gets the protocol provider for the specified operator ID.

@@ -25,6 +25,9 @@ public class TicketResponse : ContentResponseBase
   [JsonPropertyName("message")]
   public String? Message { get; set; }
 
+  [JsonPropertyName("pendingManualBetReview")]
+  public bool? PendingManualBetReview { get; set; }
+
   [JsonPropertyName("ticketId")]
   public String? TicketId { get; set; }
 
@@ -88,6 +91,12 @@ public class TicketResponse : ContentResponseBase
     public Builder SetMessage(String value)
     {
       this.instance.Message = value;
+      return this;
+    }
+
+    public Builder SetPendingManualBetReview(bool value)
+    {
+      this.instance.PendingManualBetReview = value;
       return this;
     }
 

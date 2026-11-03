@@ -24,4 +24,9 @@ public interface IProtocolProvider
     /// Gets the gaming protocol.
     /// </summary>
     public IGamingProtocol GamingProtocol { get; }
+
+    /// <summary>
+    /// Gets the campaign protocol.
+    /// </summary>
+    public ICampaignProtocol CampaignProtocol { get; }
 }

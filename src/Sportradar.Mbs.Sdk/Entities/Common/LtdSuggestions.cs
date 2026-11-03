@@ -23,6 +23,9 @@ public class LtdSuggestions
   [JsonPropertyName("liveSelectionLtdOffset")]
   public int? LiveSelectionLtdOffset { get; set; }
 
+  [JsonPropertyName("marketLtdOffset")]
+  public int? MarketLtdOffset { get; set; }
+
   public static Builder NewBuilder()
   {
     return new Builder();
@@ -74,6 +77,12 @@ public class LtdSuggestions
     public Builder SetLiveSelectionLtdOffset(int value)
     {
       this.instance.LiveSelectionLtdOffset = value;
+      return this;
+    }
+
+    public Builder SetMarketLtdOffset(int value)
+    {
+      this.instance.MarketLtdOffset = value;
       return this;
     }
   }

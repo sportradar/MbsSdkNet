@@ -1,3 +1,4 @@
+using Sportradar.Mbs.Sdk.Entities.Common;
 using System.Text.Json.Serialization;
 
 namespace Sportradar.Mbs.Sdk.Entities.Response;
@@ -14,6 +15,9 @@ public class CampaignOptinResponse : ContentResponseBase
 
   [JsonPropertyName("signature")]
   public String? Signature { get; set; }
+
+  [JsonPropertyName("campaignMetadata")]
+  public CampaignMetadata? CampaignMetadata { get; set; }
 
   [JsonPropertyName("message")]
   public String? Message { get; set; }
@@ -45,6 +49,12 @@ public class CampaignOptinResponse : ContentResponseBase
     public Builder SetSignature(String value)
     {
       this.instance.Signature = value;
+      return this;
+    }
+
+    public Builder SetCampaignMetadata(CampaignMetadata value)
+    {
+      this.instance.CampaignMetadata = value;
       return this;
     }
 
