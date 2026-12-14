@@ -17,6 +17,11 @@ public abstract class TicketRefBase
     return AltStakeTicketRef.NewBuilder();
   }
 
+  public static AltStakeManualTicketRef.Builder NewAltStakeManualTicketRefBuilder()
+  {
+    return AltStakeManualTicketRef.NewBuilder();
+  }
+
 }
 
 public class TicketRefBaseJsonConverter : JsonConverter<TicketRefBase>
@@ -31,6 +36,7 @@ public class TicketRefBaseJsonConverter : JsonConverter<TicketRefBase>
     TicketRefBase? result = type switch
     {
       "alt-stake" => JsonSerializer.Deserialize<AltStakeTicketRef>(root.GetRawText()),
+      "alt-stake-manual" => JsonSerializer.Deserialize<AltStakeManualTicketRef>(root.GetRawText()),
       "reoffer" => JsonSerializer.Deserialize<ReofferTicketRef>(root.GetRawText()),
       _ => throw new JsonException("Unknown type of TicketRefBase: " + type)
     };

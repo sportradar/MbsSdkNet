@@ -22,6 +22,9 @@ public class UfCustomBetSelection : SelectionBase
   [JsonPropertyName("useHarmOdds")]
   public bool UseHarmOdds { get; set; }
 
+  [JsonPropertyName("prebuiltId")]
+  public String? PrebuiltId { get; set; }
+
   public static Builder NewBuilder()
   {
     return new Builder();
@@ -67,6 +70,12 @@ public class UfCustomBetSelection : SelectionBase
     public Builder SetUseHarmOdds(bool value)
     {
       this.instance.UseHarmOdds = value;
+      return this;
+    }
+
+    public Builder SetPrebuiltId(String value)
+    {
+      this.instance.PrebuiltId = value;
       return this;
     }
   }
